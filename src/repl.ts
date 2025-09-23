@@ -1,3 +1,5 @@
+import * as readline from 'node:readline';
+
 export function cleanInput(input: string): string[] {
   // User inputs will be split, with each element stripped of whitespace and set to lowercase
   var final = [];
@@ -9,4 +11,25 @@ export function cleanInput(input: string): string[] {
     }
   }
   return final;
+}
+
+export function startREPL() {
+  const { createInterface } = readline;
+  const rl = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    prompt: "Pokedex > ",
+  });
+
+  rl.prompt();
+  rl.on('line', (line: string) => {
+    var command = cleanInput(line);
+    if (command.length == 0) {
+      rl.prompt();
+    }
+    else {
+      console.log("Your command was: " + command[0]);
+      rl.prompt();
+    }
+});
 }
